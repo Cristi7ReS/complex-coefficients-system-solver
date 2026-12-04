@@ -1,5 +1,5 @@
 #include<stdio.h>
-#include <stdlib.h>
+#include<stdlib.h>
 
 #define ERR 0.0000000001 //This is the tolerance to compare with instead of comparing to 0 because of floating-point calculations.
 
