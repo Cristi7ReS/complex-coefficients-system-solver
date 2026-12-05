@@ -1,6 +1,8 @@
 # Complex-coefficients-system-solver
 The purpose of this code is to compute the solutions for a system of **n** equations with complex coefficients. 
 
+Date created: 04.dec.2026
+
 The idea started from my laziness in basis of electronics class when I had to compute the solutions of a system with complex coefficients, thus, this program was born!
 
 Anyone who is as lazy as me when it comes to do such tedious and complex computations is free to use my contraption.
