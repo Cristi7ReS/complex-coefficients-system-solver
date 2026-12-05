@@ -1,5 +1,5 @@
 # Complex-coefficients-system-solver
-The purpose of this code is to compute the solutions for a system of n equations with complex coefficients. 
+The purpose of this code is to compute the solutions for a system of **n** equations with complex coefficients. 
 
 The idea started from my laziness in basis of electronics class when I had to compute the solutions of a system with complex coefficients, thus, this program was born!
 
