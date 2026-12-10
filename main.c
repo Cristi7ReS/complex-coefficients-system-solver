@@ -30,7 +30,7 @@ int main() {
 
     comp A[n][n], B[n];
 
-    printf("\nWrite the coeficients of your system (a+bi):\n");
+    printf("\nWrite the coefficients of your system (a+bi):\n");
     for(i=0; i<n; i++){
         for(j=0; j<n; j++){
 
@@ -44,8 +44,8 @@ int main() {
         printf("\nThis is your matrix:\n");
         for(i=0; i<n; i++){
             for(j=0; j<n; j++){
-                if(A[i][j].im>0)printf("%8.2f+%.2fi", A[i][j].re, A[i][j].im);
-                else printf("%8.2f%.2fi", A[i][j].re, A[i][j].im);
+                if(A[i][j].im>=0)printf("%8.2f+%.2fi", A[i][j].re, A[i][j].im);
+                else printf("%8.2f-%.2fi", A[i][j].re, -A[i][j].im);
                 
             }
             printf("\n");
@@ -66,7 +66,7 @@ int main() {
     }while(true);
 
     system("clear");
-    printf("\nProvid the vertical matrix with the solutions of the ecuations(a+bi):\n");
+    printf("\nProvide the vertical matrix with the free terms(a+bi):\n");
     for(i=0; i<n; i++){
         scanf("%f%fi", &B[i].re, &B[i].im);
     }
@@ -76,8 +76,8 @@ int main() {
         system("clear");
         printf("\nThis is your matrix:\n");
         for(i=0; i<n; i++){
-            if(B[i].im>0)printf("%3.2f+%.2fi\n", B[i].re, B[i].im);
-            else printf("%3.2f%.2fi\n", B[i].re, B[i].im);
+            if(B[i].im>=0)printf("%3.2f+%.2fi\n", B[i].re, B[i].im);
+            else printf("%3.2f-%.2fi\n", B[i].re, -B[i].im);
         }
 
         //Checks if the matrix is correct
@@ -135,7 +135,7 @@ int main() {
     }
 
     //Displays the upper triangular matrix associated with the initial system
-    printf("\nThis is U:\n");
+    printf("\nThis is upper triangular matrix associated with the system:\n");
     disp(E);
 
     //Making E=[I_n|S], where I_n is the identity matrix and S is the solution of the system
@@ -153,7 +153,7 @@ int main() {
     //Displays the solution of the system
     printf("\nThe solutions for your system are:\n");
     for(i=0; i<n; i++){
-        if(E[i][n].im>=0) printf("x_%d = %8.2f + %.2fi\n", i, E[i][n].re, E[i][n].im);
+        if(E[i][n].im>=0) printf("x_%d = %8.2f + %.2fi\n", i+1, E[i][n].re, E[i][n].im);
         else printf("x_%d = %8.2f - %.2fi\n", i+1, E[i][n].re, -E[i][n].im);
         
     }
@@ -188,8 +188,8 @@ void disp(comp a[n][n+1]){
     for(i=0; i<n; i++){
         for(j=0; j<=n; j++){
             if(j<n){
-                if(a[i][j].im>=0)printf("%8.2f + %.2fi", a[i][j].re, a[i][j].im);
-                else printf("%8.2f - %.2fi", a[i][j].re, -a[i][j].im);
+                if(a[i][j].im>=0)printf("%9.2f + %.2fi", a[i][j].re, a[i][j].im);
+                else printf("%9.2f - %.2fi", a[i][j].re, -a[i][j].im);
             }
             else {
                 if(a[i][j].im>=0)printf("  |   %4.2f + %.2fi", a[i][j].re, a[i][j].im);
@@ -218,7 +218,7 @@ comp inv(comp x){
     if(fabs(x.re) < ERR && fabs(x.im) < ERR) abort();
     y.re=x.re;
     y.im=-x.im;
-    return sprod( 1.0/(x.re*x.re + x.im*x.im), y);
+    return sprod(1.0/(x.re*x.re + x.im*x.im), y);
 }
 
 comp addi(comp x, comp y){
